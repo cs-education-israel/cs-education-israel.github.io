@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>לומדים רקורסיה ב-C#</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header: מופיע אחרי כניסה -->
+  <header id="mainHeader" class="app-header sticky-top d-none">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container-xl">
+        <span class="navbar-brand fw-bold">רקורסיה ב-C#</span>
+        <span class="text-white-50 d-none d-md-inline me-2">שלום, <strong id="studentNameLabel" class="text-white"></strong></span>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent"
+                aria-controls="navContent" aria-expanded="false" aria-label="תפריט">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navContent">
+          <div class="d-lg-none text-white-50 my-2">שלום, <strong class="text-white" id="studentNameLabelMobile"></strong></div>
+          <div id="questionNav" class="question-nav mx-lg-auto" role="tablist" aria-label="ניווט בין שאלות"></div>
+          <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+            <button id="headerResults" class="btn btn-sm btn-light" type="button">סיום שאלון</button>
+            <button id="headerRestart" class="btn btn-sm btn-outline-light" type="button">התחל שאלון מחדש</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="container-xl py-2 header-progress">
+      <div class="d-flex justify-content-between small text-muted mb-1">
+        <span id="progressText"></span>
+        <span class="legend">
+          <span class="dot s-unanswered"></span>לא נענתה
+          <span class="dot s-correct"></span>נכונה
+          <span class="dot s-wrong"></span>שגויה
+          <span class="dot s-skipped"></span>דולגה
+        </span>
+      </div>
+      <div class="progress" style="height:6px">
+        <div id="progressBar" class="progress-bar" role="progressbar" style="width:0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-xl py-4">
+
+    <!-- מסך כניסה -->
+    <section id="loginScreen" class="d-none">
+      <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+          <div class="card shadow-sm border-0 login-card">
+            <div class="card-body p-4 p-md-5">
+              <h1 class="h3 fw-bold mb-1">לומדים רקורסיה ב-C#</h1>
+              <p class="text-muted mb-4">עשר שאלות: חמש על תנאי עצירה וחמש על קידוד רקורסיה. בסוף תקבלו ציון, הסברים ודוח PDF אישי.</p>
+
+              <form id="loginForm" novalidate>
+                <label for="fullName" class="form-label fw-semibold">שם מלא</label>
+                <input id="fullName" class="form-control form-control-lg" type="text" autocomplete="name"
+                       placeholder="למשל: דניאל כהן" maxlength="60" required>
+                <div class="invalid-feedback">נא להזין שם מלא (שם פרטי ושם משפחה, אותיות בלבד).</div>
+                <button class="btn btn-primary btn-lg w-100 mt-4" type="submit">התחל שאלון</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- מסך שאלה -->
+    <section id="quizScreen" class="d-none">
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                <span id="partBadge" class="badge rounded-pill"></span>
+                <span id="questionCounter" class="text-muted small"></span>
+                <span id="statusBadge" class="badge ms-auto"></span>
+              </div>
+              <h2 id="questionTitle" class="h4 fw-bold"></h2>
+              <p id="questionTask" class="lead fs-6"></p>
+
+              <div id="codeBox" class="code-box" dir="ltr" aria-label="קוד C# להשלמה"></div>
+
+              <div id="feedbackBox" class="feedback mt-3 d-none" role="status" aria-live="polite"></div>
+
+              <div class="d-flex flex-wrap gap-2 mt-4 action-bar">
+                <button id="btnPrev" class="btn btn-outline-secondary" type="button">→ הקודם</button>
+                <button id="btnCheck" class="btn btn-primary px-4" type="button">בדוק תשובה</button>
+                <button id="btnSkip" class="btn btn-outline-warning" type="button">דלג</button>
+                <button id="btnNext" class="btn btn-outline-secondary ms-auto" type="button">הבא ←</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- מסך תוצאות -->
+    <section id="resultScreen" class="d-none">
+      <div id="reportArea" class="report">
+        <div class="card shadow-sm border-0 mb-4 pdf-keep">
+          <div class="card-body p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+              <div>
+                <h1 class="h3 fw-bold mb-1">דוח תוצאות: רקורסיה ב-C#</h1>
+                <div class="text-muted">תלמיד/ה: <strong id="reportName"></strong> &nbsp;|&nbsp; תאריך: <span id="reportDate"></span></div>
+              </div>
+              <div class="score-circle text-center">
+                <div id="scoreValue" class="score-number"></div>
+                <div class="small text-muted">מתוך 100</div>
+              </div>
+            </div>
+            <div id="levelText" class="mt-3 fw-semibold"></div>
+            <div class="row g-3 mt-2" id="partScores"></div>
+            <div class="mt-3 small text-muted" id="countsText"></div>
+          </div>
+        </div>
+
+        <div class="card shadow-sm border-0 mb-4 pdf-keep">
+          <div class="card-body p-4">
+            <h2 class="h5 fw-bold">על מה התבסס הציון</h2>
+            <ul class="mb-0 basis-list">
+              <li>כל שאלה שווה 10 נקודות, סה"כ 100.</li>
+              <li>שאלה שנענתה נכון מקבלת 10 נקודות. תשובה שגויה או שאלה שדולגה מקבלות 0.</li>
+              <li>הבדיקה היא השוואת טקסט לרשימת תשובות נכונות שהוגדרה מראש לכל שאלה. התשובה מנורמלת לפני ההשוואה: רווחים ונקודה-פסיק בסוף מוסרים, אך אותיות גדולות וקטנות נבדלות (C# הוא case-sensitive).</li>
+              <li>הציון מחושב לפי התשובה האחרונה שנבדקה בכל שאלה. הקוד לא מורץ בפועל.</li>
+              <li>ההסברים בכל שורה נכתבו מראש על ידי המורה.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card shadow-sm border-0">
+          <div class="card-body p-4">
+            <h2 class="h5 fw-bold mb-3">פירוט לפי שאלה</h2>
+            <div id="detailList"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap gap-2 mt-4 no-print">
+        <button id="btnBackToQuiz" class="btn btn-outline-secondary" type="button">חזרה לשאלון</button>
+        <button id="btnPdf" class="btn btn-success" type="button">הורד PDF</button>
+        <button id="btnRestartResult" class="btn btn-outline-danger ms-auto" type="button">התחל שאלון מחדש</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- חלון אישור כללי -->
+  <div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="confirmTitle"></h5>
+          <button type="button" class="btn-close ms-0 me-auto" data-bs-dismiss="modal" aria-label="סגור"></button>
+        </div>
+        <div class="modal-body" id="confirmBody"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">ביטול</button>
+          <button type="button" class="btn btn-primary" id="confirmOk">אישור</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="storageWarning" class="alert alert-warning m-3 d-none">
+    הדפדפן חוסם שמירה מקומית, ולכן ההתקדמות לא תישמר אם תרעננו את הדף.
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>

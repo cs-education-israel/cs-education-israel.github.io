@@ -1,0 +1,119 @@
+:root {
+  --c-primary: #2f5fd0;
+  --c-correct: #198754;
+  --c-wrong: #dc3545;
+  --c-skipped: #f0ad00;
+  --c-unanswered: #adb5bd;
+  --c-bg: #f4f6fb;
+}
+
+body {
+  background: var(--c-bg);
+  font-family: "Segoe UI", "Rubik", Arial, sans-serif;
+  min-height: 100vh;
+}
+
+.app-header { background: #fff; box-shadow: 0 2px 8px rgba(20, 30, 70, .08); z-index: 1030; }
+.app-header .navbar { background: #1e1e2e; }
+.header-progress { max-width: 1320px; }
+
+/* כפתורי ניווט בין שאלות */
+.question-nav { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.qbtn {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 2px solid transparent; font-weight: 700; color: #fff;
+  background: #2b6aa9; transition: transform .12s;
+}
+.qbtn:hover { transform: scale(1.1); }
+.qbtn.s-correct { background: var(--c-correct); }
+.qbtn.s-wrong { background: var(--c-wrong); }
+.qbtn.s-skipped { background: var(--c-skipped); color: #333; }
+.qbtn.current { outline: 3px solid #fff; box-shadow: 0 0 0 3px #0d6efd; }
+.qbtn.part-sep { margin-inline-start: 10px; }
+
+.legend .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 10px 0 4px; }
+.dot.s-unanswered { background: #2b6aa9; }
+.dot.s-correct { background: var(--c-correct); }
+.dot.s-wrong { background: var(--c-wrong); }
+.dot.s-skipped { background: var(--c-skipped); }
+
+.login-card { border-radius: 16px; }
+#loginForm .btn-primary {
+  background: #36628d;
+  border: 1px solid #36628d;
+}
+#loginForm .btn-primary:hover,
+#loginForm .btn-primary:focus,
+#loginForm .btn-primary:active {
+  background: #2d5276;
+  border: 1px solid #2d5276;
+}
+.card { border-radius: 14px; }
+
+/* תיבת קוד */
+.code-box {
+  background: #1e1e2e; color: #d4d4d4; border-radius: 10px;
+  padding: 18px 20px; text-align: left; direction: ltr;
+  font-family: Consolas, "Courier New", monospace; font-size: 1.05rem;
+  overflow-x: auto; line-height: 1.9;
+}
+.code-line { white-space: pre; }
+.tk-kw { color: #569cd6; }
+.tk-type { color: #4ec9b0; }
+.tk-num { color: #b5cea8; }
+.tk-fn { color: #dcdcaa; }
+
+.blank-input {
+  direction: ltr; text-align: left;
+  font-family: inherit; font-size: inherit;
+  background: #2b2b40; color: #ffd866;
+  border: 2px dashed #ffd866; border-radius: 6px;
+  padding: 0 8px; min-width: 14ch; width: 26ch;
+  height: 1.9em; vertical-align: middle;
+}
+.blank-input:focus { outline: none; border-style: solid; box-shadow: 0 0 0 3px rgba(255, 216, 102, .3); }
+.blank-input.ok { border-color: #4cd08a; color: #8df3b8; }
+.blank-input.bad { border-color: #ff6b7a; color: #ffb3bb; }
+
+.feedback { border-radius: 10px; padding: 14px 16px; }
+.feedback.ok { background: #e8f6ee; border: 1px solid #b6e2c8; color: #0f5132; }
+.feedback.bad { background: #fdecee; border: 1px solid #f5c2c7; color: #842029; }
+.feedback.info { background: #fff6e0; border: 1px solid #ffe19a; color: #664d03; }
+.feedback .answer-code {
+  direction: ltr; display: inline-block; background: rgba(0,0,0,.07);
+  border-radius: 4px; padding: 1px 8px; font-family: Consolas, monospace;
+}
+
+.status-badge-correct { background: var(--c-correct); }
+.status-badge-wrong { background: var(--c-wrong); }
+.status-badge-skipped { background: var(--c-skipped); color: #333; }
+.status-badge-unanswered { background: var(--c-unanswered); }
+
+/* תוצאות */
+.score-circle {
+  width: 120px; height: 120px; border-radius: 50%;
+  display: flex; flex-direction: column; justify-content: center;
+  border: 8px solid var(--c-primary); background: #fff;
+}
+.score-number { font-size: 2.4rem; font-weight: 800; line-height: 1; }
+.part-card { background: #f4f7ff; border-radius: 10px; padding: 12px 16px; }
+.detail-item { border: 1px solid #e3e7f0; border-radius: 10px; padding: 14px; margin-bottom: 12px; background: #fff; }
+.detail-item .code-inline {
+  direction: ltr; display: inline-block; background: #eef0f6;
+  border-radius: 4px; padding: 1px 8px; font-family: Consolas, monospace;
+}
+.basis-list li { margin-bottom: 4px; }
+
+/* מצב PDF והדפסה */
+.pdf-mode .no-print { display: none !important; }
+.pdf-mode .card { box-shadow: none !important; border: 1px solid #ddd !important; }
+
+@media print {
+  .app-header, .no-print { display: none !important; }
+  body { background: #fff; }
+}
+
+@media (max-width: 576px) {
+  .qbtn { width: 34px; height: 34px; }
+  .blank-input { width: 20ch; }
+}
